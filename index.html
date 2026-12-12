@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jess! — Diseño de bodas y celebraciones</title>
+<meta name="description" content="Jess! diseña bodas y celebraciones con intención: concepto visual, paleta, flores y ambientación. Escríbenos por WhatsApp y cuéntanos tu historia.">
+<meta name="theme-color" content="#fbf4f2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf4f2;--ink:#2b1b2e;--rose:#a8324f;--rose-d:#8a2640;--sage:#dfe6dc;--blush:#f3dfe0;--muted:#6d5b6e;
+--serif:"Young Serif",Georgia,serif;--sans:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--sans)}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+section{padding:84px 0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1}
+h2{font-size:clamp(1.9rem,4.5vw,2.9rem);margin-bottom:18px;max-width:20ch}
+p{max-width:60ch}
+p+p{margin-top:14px}
+.muted{color:var(--muted)}
+
+header{position:sticky;top:0;z-index:5;background:rgba(251,244,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid #ecd9d9}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--serif);font-size:1.6rem;text-decoration:none;color:var(--rose)}
+nav{display:flex;gap:22px;font-size:.95rem}
+nav a{text-decoration:none}
+nav a:hover{color:var(--rose)}
+.btn{display:inline-block;background:var(--rose);color:#fff;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:999px;transition:background .2s}
+.btn:hover{background:var(--rose-d)}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.alt:hover{background:var(--ink);color:#fff}
+@media(max-width:640px){nav a:not(.nav-cta){display:none}.nav-cta{background:var(--rose);color:#fff;padding:8px 16px;border-radius:999px}}
+.nav-cta{font-weight:600}
+
+/* hero */
+.hero{padding:70px 0 90px}
+.hero .big{font-family:var(--serif);font-size:clamp(5.5rem,24vw,15rem);line-height:.9;color:var(--rose);display:grid}
+.hero .big span{grid-area:1/1;animation:sw 7s infinite}
+.hero .big span+span{animation-delay:3.5s;opacity:0}
+@keyframes sw{0%,40%{opacity:1;transform:none}50%,90%{opacity:0;transform:translateY(.12em)}100%{opacity:1;transform:none}}
+.hero .big span+span{animation-name:sw2}
+@keyframes sw2{0%,40%{opacity:0;transform:translateY(.12em)}50%,90%{opacity:1;transform:none}100%{opacity:0;transform:translateY(.12em)}}
+.hero h1{font-size:clamp(1.6rem,3.6vw,2.4rem);margin:18px 0 16px;max-width:24ch}
+.hero p{font-size:1.15rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media(prefers-reduced-motion:reduce){.hero .big span{animation:none!important}.hero .big span+span{display:none}}
+
+/* nombre */
+.nombre{background:var(--blush)}
+.two{display:grid;gap:40px;grid-template-columns:1fr}
+@media(min-width:820px){.two{grid-template-columns:1fr 1fr;align-items:center}}
+.pair{font-family:var(--serif);font-size:clamp(2.4rem,7vw,4rem);line-height:1.15;color:var(--rose)}
+.pair small{display:block;font-family:var(--sans);font-size:1rem;color:var(--muted);margin-top:8px}
+
+/* servicios */
+.cards{display:grid;gap:18px;margin-top:34px;grid-template-columns:1fr}
+@media(min-width:820px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border-radius:6px 26px 6px 26px;padding:28px;border:1px solid #ecd9d9}
+.card h3{font-size:1.5rem;margin-bottom:10px}
+.card ul{list-style:none;padding:0;margin-top:14px;font-size:.97rem;color:var(--muted)}
+.card li{padding-left:18px;position:relative;margin-top:6px}
+.card li:before{content:"";position:absolute;left:0;top:.7em;width:8px;height:8px;border-radius:50%;background:var(--rose)}
+
+/* proceso */
+.proceso{background:var(--sage)}
+.steps{list-style:none;padding:0;margin-top:34px;display:grid;gap:26px;counter-reset:s}
+@media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:16px}
+.steps li:before{content:counter(s);font-family:var(--serif);font-size:2.4rem;color:var(--rose);display:block;line-height:1}
+.steps h3{font-size:1.35rem;margin:8px 0}
+
+/* jessy */
+.portrait{border-radius:200px 200px 24px 24px;overflow:hidden;max-width:380px;aspect-ratio:4/5;background:var(--blush)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+
+/* galería */
+.gal{columns:2;column-gap:12px;margin-top:30px}
+@media(min-width:820px){.gal{columns:3}}
+.gal button{display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:none;cursor:zoom-in;border-radius:10px;overflow:hidden;break-inside:avoid}
+.gal img{width:100%;height:auto}
+dialog{border:0;background:transparent;padding:0;max-width:96vw;max-height:94vh;margin:auto}
+dialog::backdrop{background:rgba(30,15,30,.88)}
+dialog img{max-height:90vh;max-width:96vw;border-radius:8px}
+dialog button{position:fixed;top:14px;right:16px;background:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:1.4rem;cursor:pointer}
+
+/* contacto */
+.contacto{background:var(--ink);color:#fff}
+.contacto h2{max-width:22ch}
+.contacto .btn.alt{color:#fff;border-color:#fff}
+.contacto .btn.alt:hover{background:#fff;color:var(--ink)}
+.contacto .muted{color:#d9c7d8}
+footer{padding:26px 0;text-align:center;font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Jess! inicio">Jess!</a>
+    <nav aria-label="Principal">
+      <a href="#nombre">El nombre</a><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a href="#jessy">Jessy</a><a href="#historia">Una boda real</a>
+      <a class="nav-cta" href="#contacto">Escríbenos</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero"><div class="wrap">
+  <div class="big" aria-hidden="true"><span>Yes!</span><span>¡Sí!</span></div>
+  <h1>Diseñamos bodas y celebraciones que se sienten tuyas.</h1>
+  <p>Concepto visual, paleta, flores y ambientación, pensados desde tu historia y no desde una plantilla.</p>
+  <div class="cta-row">
+    <a class="btn wa" href="#contacto">Cuéntanos tu celebración</a>
+    <a class="btn alt" href="#historia">Mira una boda real</a>
+  </div>
+</div></section>
+
+<section class="nombre" id="nombre"><div class="wrap two">
+  <div class="pair">Jess! = Yes!<br>Jess! = ¡Sí!<small>Se escribe igual de bonito en los dos idiomas.</small></div>
+  <div>
+    <h2>El nombre lo dice todo.</h2>
+    <p>Jess! viene de Jessy. Y también de la palabra que hace que una boda empiece: el “acepto”, el “yes”, el “sí”.</p>
+    <p>Partido en dos, su nombre suena igual en español y en inglés. Nos pareció la forma más honesta de presentarnos.</p>
+  </div>
+</div></section>
+
+<section id="servicios"><div class="wrap">
+  <h2>Qué diseñamos contigo</h2>
+  <p>Cada proyecto empieza escuchando tus ideas. Estas son las tres formas en que podemos acompañarte.</p>
+  <div class="cards">
+    <article class="card"><h3>Bodas</h3><p>Una celebración que cuente su historia, desde la atmósfera hasta los detalles pequeños.</p>
+      <ul><li>Concepto y paleta</li><li>Flores y ambientación</li><li>Montaje en el lugar</li></ul></article>
+    <article class="card"><h3>Eventos especiales</h3><p>Cumpleaños, reuniones íntimas y fechas importantes pensadas alrededor de quienes las celebran.</p>
+      <ul><li>Propuesta visual</li><li>Mesas y decoración</li><li>Detalles a medida</li></ul></article>
+    <article class="card"><h3>Diseño y decoración</h3><p>Si ya tienes todo organizado y solo necesitas darle unidad a tu espacio, empezamos por ahí.</p>
+      <ul><li>Dirección visual</li><li>Composición del espacio</li><li>Coherencia en cada detalle</li></ul></article>
+  </div>
+</div></section>
+
+<section class="proceso" id="proceso"><div class="wrap">
+  <h2>Así trabajamos</h2>
+  <ol class="steps">
+    <li><h3>Hablamos</h3><p>Nos cuentas qué celebras, la fecha, el lugar y cómo imaginas el día. Sin compromiso.</p></li>
+    <li><h3>Diseñamos</h3><p>Te presentamos una propuesta visual con paleta, ambiente y detalles, y la ajustamos juntos.</p></li>
+    <li><h3>Montamos</h3><p>Nos encargamos de que el día llegue tal como lo imaginaste.</p></li>
+  </ol>
+</div></section>
+
+<section id="jessy"><div class="wrap two">
+  <div class="portrait"><img src="fotos/jessy.jpg" alt="Jessy, fundadora de Jess!, sonriendo con lentes" width="900" height="1600" loading="lazy"></div>
+  <div>
+    <h2>Hola, soy Jessy.</h2>
+    <p>Desde el año pasado he organizado y ayudado en las celebraciones de mis amigos y personas cercanas. Con cada una me di cuenta de que lo que más disfruto es que la gente se sienta feliz en su día.</p>
+    <p>Un día me dijeron: “¿por qué no lo haces tu negocio?”. Así nació Jess!. Estoy empezando, y por eso cada proyecto lo cuido personalmente.</p>
+  </div>
+</div></section>
+
+<section id="historia" style="background:var(--blush)"><div class="wrap">
+  <h2>Una boda real</h2>
+  <p>Lester y Dunia, diciembre de 2025. Toca una foto para verla en grande.</p>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="contacto" id="contacto"><div class="wrap">
+  <h2>Cuéntanos qué estás imaginando.</h2>
+  <p class="muted">Escríbenos con tu fecha, el lugar y una idea de cuántas personas serán. Te respondemos personalmente.</p>
+  <div class="cta-row">
+    <a class="btn wa" id="wa" href="#">Escribir por WhatsApp</a>
+    <a class="btn alt" id="ig" href="#">Instagram</a>
+  </div>
+</div></section>
+</main>
+
+<footer>Jess! · Diseño de bodas y celebraciones</footer>
+
+<dialog id="dlg" aria-label="Foto ampliada"><button id="x" aria-label="Cerrar">×</button><img id="big" alt=""></dialog>
+
+<script>
+// ===== COMPLETAR ANTES DE PUBLICAR =====
+const WHATSAPP = "504XXXXXXXX"; // número con código de país, sin + ni espacios
+const INSTAGRAM = "https://instagram.com/TU_USUARIO";
+// =======================================
+const msg = encodeURIComponent("Hola Jessy, vi la página de Jess! y quiero contarte sobre mi celebración. Fecha: ___ Lugar: ___");
+document.querySelectorAll(".wa:not([href^='#'])").forEach(a=>a.href="https://wa.me/"+WHATSAPP+"?text="+msg);
+document.getElementById("wa").href="https://wa.me/"+WHATSAPP+"?text="+msg;
+document.getElementById("ig").href=INSTAGRAM;
+
+const base="fotos/Boda%20Lester%20y%20Dunia/";
+const files=["514195995_23900527799556501_2872090205908643273","514217564_23900529916222956_8768672932554913909","514323311_23900530059556275_1019447841578558836","514330430_23900528132889801_2524105183984270196","514435941_23900528139556467_6849366704773375243","514461021_23900530152889599_2847311748226247126","514721228_23900528026223145_3952233902097015390","514944452_23900528036223144_2144951539191552833","514952549_23900528102889804_6030466693249891954","515054105_23900527926223155_6491348223754534140","515092884_23900528039556477_336150442970145108","515107578_23900529876222960_699177840610133600","515338173_23900527812889833_6946153877151225146","515347735_23900530236222924_3628445706825704294","515436504_23900527722889842_8981537372691236274","515438622_23900527779556503_4753077003006200369","515493465_23900528056223142_6811231063840737463","515493837_23900528079556473_7192099918001810456","515502235_23900528072889807_1677429045088409563","515538011_23900530072889607_5094474685799275869"];
+const gal=document.getElementById("gal"),dlg=document.getElementById("dlg"),big=document.getElementById("big");
+files.forEach((f,i)=>{
+  const src=base+f+"_n.jpg",alt="Detalle de la boda de Lester y Dunia, foto "+(i+1)+" de "+files.length;
+  const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Ampliar: "+alt);
+  b.innerHTML='<img loading="lazy" decoding="async" alt="" src="'+src+'">';
+  b.onclick=()=>{big.src=src;big.alt=alt;dlg.showModal()};
+  gal.appendChild(b);
+});
+document.getElementById("x").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+</script>
+</body>
+</html>
