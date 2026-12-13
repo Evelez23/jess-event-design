@@ -221,7 +221,8 @@ footer{background:var(--bg)}
   <p class="muted">Escríbenos con tu fecha, el lugar y una idea de cuántas personas serán. Te respondemos personalmente.</p>
   <div class="cta-row">
     <a class="btn wa" id="wa" href="#">Escribir por WhatsApp</a>
-    <a class="btn alt" id="ig" href="#">Instagram</a>
+    <a class="btn alt" id="ig" href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a class="btn alt" id="fb" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
   </div>
 </div></section>
 </main>
@@ -233,7 +234,8 @@ footer{background:var(--bg)}
 <script>
 // ===== COMPLETAR ANTES DE PUBLICAR =====
 const WHATSAPP = "504XXXXXXXX"; // número con código de país, sin + ni espacios
-const INSTAGRAM = "https://instagram.com/TU_USUARIO";
+const INSTAGRAM = "https://www.instagram.com/jessy.alvardo/";
+const FACEBOOK = "https://www.facebook.com/jessy.alvarado.522";
 // =======================================
 const msg = encodeURIComponent("Hola Jessy, vi la página de Jess! y quiero contarte sobre mi celebración. Fecha: ___ Lugar: ___");
 const menuToggle=document.getElementById("menuToggle"),mainNav=document.getElementById("mainNav");
@@ -242,6 +244,7 @@ mainNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{mainNav
 document.querySelectorAll(".wa:not([href^='#'])").forEach(a=>a.href="https://wa.me/"+WHATSAPP+"?text="+msg);
 document.getElementById("wa").href="https://wa.me/"+WHATSAPP+"?text="+msg;
 document.getElementById("ig").href=INSTAGRAM;
+document.getElementById("fb").href=FACEBOOK;
 
 const base="fotos/Boda%20Lester%20y%20Dunia/";
 const files=["514195995_23900527799556501_2872090205908643273","514217564_23900529916222956_8768672932554913909","514323311_23900530059556275_1019447841578558836","514330430_23900528132889801_2524105183984270196","514435941_23900528139556467_6849366704773375243","514461021_23900530152889599_2847311748226247126","514721228_23900528026223145_3952233902097015390","514944452_23900528036223144_2144951539191552833","514952549_23900528102889804_6030466693249891954","515054105_23900527926223155_6491348223754534140","515092884_23900528039556477_336150442970145108","515107578_23900529876222960_699177840610133600","515338173_23900527812889833_6946153877151225146","515347735_23900530236222924_3628445706825704294","515436504_23900527722889842_8981537372691236274","515438622_23900527779556503_4753077003006200369","515493465_23900528056223142_6811231063840737463","515493837_23900528079556473_7192099918001810456","515502235_23900528072889807_1677429045088409563","515538011_23900530072889607_5094474685799275869"];
