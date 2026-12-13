@@ -8,201 +8,1044 @@
 <meta name="theme-color" content="#fbf4f2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbf4f2;--ink:#2b1b2e;--rose:#a8324f;--rose-d:#8a2640;--sage:#dfe6dc;--blush:#f3dfe0;--muted:#6d5b6e;
---serif:"Young Serif",Georgia,serif;--sans:"Figtree",system-ui,sans-serif}
+:root{
+  --bg:#fbf7f1;
+  --ink:#30242b;
+  --rose:#8a2640;
+  --rose-d:#6f1e34;
+  --rose-l:#c96b7e;
+  --sage:#dfe6dc;
+  --sage-d:#b8c4b0;
+  --blush:#f1e4e1;
+  --blush-l:#faf0ee;
+  --muted:#71636a;
+  --gold:#d4af37;
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"DM Sans",system-ui,sans-serif;
+  --shadow-soft: 0 8px 32px rgba(48,36,43,.08);
+  --shadow-lift: 0 16px 48px rgba(138,38,64,.15);
+  --transition: all .4s cubic-bezier(.22,1,.36,1);
+}
+
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--sans)}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font:400 1.0625rem/1.6 var(--sans);
+  overflow-x:hidden;
+  cursor:none;
+}
+@media (pointer:coarse){body{cursor:auto}}
+
+/* Custom cursor */
+.cursor-dot{
+  width:8px;height:8px;
+  background:var(--rose);
+  border-radius:50%;
+  position:fixed;
+  pointer-events:none;
+  z-index:10000;
+  transform:translate(-50%,-50%);
+  transition:transform .15s ease, opacity .3s ease;
+  mix-blend-mode:multiply;
+}
+.cursor-ring{
+  width:36px;height:36px;
+  border:1.5px solid var(--rose-l);
+  border-radius:50%;
+  position:fixed;
+  pointer-events:none;
+  z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:all .18s ease-out;
+  opacity:.6;
+}
+.cursor-ring.hovering{
+  transform:translate(-50%,-50%) scale(1.8);
+  background:rgba(201,107,126,.1);
+  border-color:var(--rose);
+}
+@media (pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+
 img{max-width:100%;display:block}
-a{color:inherit}
+a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+
 .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-section{padding:84px 0}
+section{padding:100px 0;position:relative}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1}
-h2{font-size:clamp(1.9rem,4.5vw,2.9rem);margin-bottom:18px;max-width:20ch}
+h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:20px;max-width:20ch;letter-spacing:-.01em}
 p{max-width:60ch}
 p+p{margin-top:14px}
 .muted{color:var(--muted)}
 
-header{position:sticky;top:0;z-index:5;background:rgba(251,244,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid #ecd9d9}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font-family:var(--serif);font-size:1.6rem;text-decoration:none;color:var(--rose)}
-nav{display:flex;gap:22px;font-size:.95rem}
-nav a{text-decoration:none}
-nav a:hover{color:var(--rose)}
-.btn{display:inline-block;background:var(--rose);color:#fff;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:999px;transition:background .2s}
-.btn:hover{background:var(--rose-d)}
-.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
-.btn.alt:hover{background:var(--ink);color:#fff}
-@media(max-width:640px){nav a:not(.nav-cta){display:none}.nav-cta{background:var(--rose);color:#fff;padding:8px 16px;border-radius:999px}}
-.nav-cta{font-weight:600}
+/* Header mágico */
+header{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:100;
+  background:rgba(251,247,241,.85);
+  backdrop-filter:blur(12px) saturate(1.2);
+  border-bottom:1px solid rgba(232,220,215,.6);
+  transition:var(--transition);
+}
+header.scrolled{
+  background:rgba(251,247,241,.95);
+  box-shadow:0 4px 20px rgba(48,36,43,.06);
+}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;line-height:0;transition:var(--transition)}
+.logo img{display:block;width:116px;height:auto;filter:drop-shadow(0 2px 4px rgba(138,38,64,.1))}
+.logo:hover{transform:scale(1.03)}
 
-/* hero */
-.hero{padding:70px 0 90px}
-.hero .big{font-family:var(--serif);font-size:clamp(5.5rem,24vw,15rem);line-height:.9;color:var(--rose);display:grid}
-.hero .big span{grid-area:1/1;animation:sw 7s infinite}
-.hero .big span+span{animation-delay:3.5s;opacity:0}
-@keyframes sw{0%,40%{opacity:1;transform:none}50%,90%{opacity:0;transform:translateY(.12em)}100%{opacity:1;transform:none}}
-.hero .big span+span{animation-name:sw2}
-@keyframes sw2{0%,40%{opacity:0;transform:translateY(.12em)}50%,90%{opacity:1;transform:none}100%{opacity:0;transform:translateY(.12em)}}
-.hero h1{font-size:clamp(1.6rem,3.6vw,2.4rem);margin:18px 0 16px;max-width:24ch}
-.hero p{font-size:1.15rem}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-@media(prefers-reduced-motion:reduce){.hero .big span{animation:none!important}.hero .big span+span{display:none}}
+nav{display:flex;gap:28px;font-size:.95rem;align-items:center}
+nav a{
+  position:relative;
+  padding:6px 0;
+  transition:color .3s ease;
+}
+nav a:not(.nav-cta)::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;
+  width:0;height:2px;
+  background:var(--rose);
+  transition:width .3s ease;
+  border-radius:2px;
+}
+nav a:not(.nav-cta):hover{color:var(--rose)}
+nav a:not(.nav-cta):hover::after{width:100%}
 
-/* nombre */
-.nombre{background:var(--blush)}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--rose);
+  color:#fff;
+  font-weight:600;
+  padding:15px 32px;
+  border-radius:999px;
+  transition:var(--transition);
+  border:2px solid var(--rose);
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 4px 15px rgba(138,38,64,.2);
+}
+.btn::before{
+  content:'';
+  position:absolute;
+  top:0;left:-100%;
+  width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);
+  transition:left .6s ease;
+}
+.btn:hover{
+  background:var(--rose-d);
+  border-color:var(--rose-d);
+  transform:translateY(-3px);
+  box-shadow:0 8px 25px rgba(138,38,64,.3);
+}
+.btn:hover::before{left:100%}
+.btn.alt{
+  background:transparent;
+  color:var(--ink);
+  border:2px solid var(--ink);
+  box-shadow:none;
+}
+.btn.alt:hover{
+  background:var(--ink);
+  color:#fff;
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px rgba(48,36,43,.2);
+}
+.nav-cta{font-weight:600;padding:10px 22px;font-size:.9rem}
+
+@media(max-width:640px){
+  nav a:not(.nav-cta){display:none}
+  .nav-cta{background:var(--rose);color:#fff;padding:8px 16px;border-radius:999px}
+}
+.menu-toggle{
+  display:none;
+  border:1px solid #d9c5c7;
+  background:transparent;
+  color:var(--ink);
+  border-radius:999px;
+  padding:8px 16px;
+  font:600 .9rem var(--sans);
+  cursor:pointer;
+  transition:var(--transition);
+}
+@media(max-width:640px){
+  header .wrap{position:relative;min-height:68px;height:auto}
+  .logo img{width:104px}
+  .menu-toggle{display:block}
+  nav{
+    display:none;
+    position:absolute;
+    top:100%;left:0;right:0;
+    background:var(--bg);
+    padding:20px 22px 24px;
+    border-bottom:1px solid #e8dcd7;
+    box-shadow:0 12px 20px rgba(48,36,43,.06);
+    flex-direction:column;
+    gap:16px;
+    align-items:flex-start;
+  }
+  nav.open{display:flex}
+  nav a:not(.nav-cta){display:block}
+  nav .nav-cta{align-self:flex-start}
+}
+
+/* Hero cinematográfico */
+.hero{
+  padding:140px 0 100px;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  background:radial-gradient(ellipse at top right, var(--blush-l) 0%, var(--bg) 50%);
+  overflow:hidden;
+}
+.hero-layout{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:40px;
+  align-items:center;
+  position:relative;
+  z-index:2;
+}
+.hero-copy{order:2}
+.hero-photo{
+  order:1;
+  margin:0;
+  border-radius:8px 100px 8px 8px;
+  overflow:hidden;
+  background:var(--blush);
+  box-shadow:0 25px 60px rgba(48,36,43,.15);
+  position:relative;
+  transform:rotate(1deg);
+  transition:var(--transition);
+}
+.hero-photo:hover{
+  transform:rotate(0deg) scale(1.02);
+  box-shadow:0 30px 80px rgba(138,38,64,.2);
+}
+.hero-photo::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,transparent 60%,rgba(138,38,64,.08));
+  pointer-events:none;
+}
+.hero-photo img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:3/2;
+  object-fit:cover;
+  object-position:center;
+  transition:transform .8s ease;
+}
+.hero-photo:hover img{transform:scale(1.05)}
+
+.brand-hero{
+  width:min(100%,280px);
+  height:auto;
+  display:block;
+  margin-bottom:28px;
+  filter:drop-shadow(0 4px 12px rgba(138,38,64,.15));
+  animation:float 6s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+.hero h1{
+  font-size:clamp(2.2rem,5vw,3.8rem);
+  max-width:16ch;
+  line-height:1.05;
+  margin-bottom:20px;
+  background:linear-gradient(135deg, var(--ink) 0%, var(--rose) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero p{
+  font-size:1.2rem;
+  max-width:48ch;
+  color:var(--muted);
+  margin-bottom:32px;
+}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px}
+
+@media(min-width:820px){
+  .hero-layout{grid-template-columns:.9fr 1.1fr;gap:60px}
+  .hero-copy{order:1}
+  .hero-photo{order:2}
+  .hero-photo img{height:520px;aspect-ratio:auto}
+}
+
+/* Pétalos flotantes */
+.petals{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  pointer-events:none;
+  z-index:1;
+  overflow:hidden;
+}
+.petal{
+  position:absolute;
+  background:linear-gradient(135deg, var(--rose-l), var(--rose));
+  border-radius:80% 0 80% 0;
+  opacity:.6;
+  animation:fall linear infinite;
+  box-shadow:0 2px 8px rgba(138,38,64,.1);
+}
+.petal.sage{
+  background:linear-gradient(135deg, var(--sage), var(--sage-d));
+}
+@keyframes fall{
+  0%{
+    transform:translateY(-10vh) rotate(0deg);
+    opacity:0;
+  }
+  10%{opacity:.6}
+  90%{opacity:.6}
+  100%{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+/* Secciones con revelado */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:all .8s cubic-bezier(.22,1,.36,1);
+}
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* El nombre */
+.nombre{
+  background:linear-gradient(135deg, var(--blush) 0%, var(--blush-l) 100%);
+  position:relative;
+  overflow:hidden;
+}
+.nombre::before{
+  content:'"Sí"';
+  position:absolute;
+  right:-5%;
+  top:50%;
+  transform:translateY(-50%);
+  font-family:var(--serif);
+  font-size:clamp(10rem,30vw,25rem);
+  color:rgba(138,38,64,.04);
+  font-style:italic;
+  pointer-events:none;
+  line-height:1;
+}
 .two{display:grid;gap:40px;grid-template-columns:1fr}
-@media(min-width:820px){.two{grid-template-columns:1fr 1fr;align-items:center}}
-.pair{font-family:var(--serif);font-size:clamp(2.4rem,7vw,4rem);line-height:1.15;color:var(--rose)}
-.pair small{display:block;font-family:var(--sans);font-size:1rem;color:var(--muted);margin-top:8px}
+@media(min-width:820px){.two{grid-template-columns:1fr 1fr;align-items:center;gap:60px}}
+.pair{
+  font-family:var(--serif);
+  font-size:clamp(2.6rem,8vw,4.5rem);
+  line-height:1.1;
+  color:var(--rose);
+  position:relative;
+}
+.pair::after{
+  content:'';
+  position:absolute;
+  bottom:-15px;left:0;
+  width:80px;height:3px;
+  background:var(--gold);
+  border-radius:3px;
+}
+.pair small{
+  display:block;
+  font-family:var(--sans);
+  font-size:1.1rem;
+  color:var(--muted);
+  margin-top:16px;
+  font-style:italic;
+}
 
-/* servicios */
-.cards{display:grid;gap:18px;margin-top:34px;grid-template-columns:1fr}
+/* Servicios */
+.cards{
+  display:grid;
+  gap:24px;
+  margin-top:40px;
+  grid-template-columns:1fr;
+}
 @media(min-width:820px){.cards{grid-template-columns:repeat(3,1fr)}}
-.card{background:#fff;border-radius:6px 26px 6px 26px;padding:28px;border:1px solid #ecd9d9}
-.card h3{font-size:1.5rem;margin-bottom:10px}
-.card ul{list-style:none;padding:0;margin-top:14px;font-size:.97rem;color:var(--muted)}
-.card li{padding-left:18px;position:relative;margin-top:6px}
-.card li:before{content:"";position:absolute;left:0;top:.7em;width:8px;height:8px;border-radius:50%;background:var(--rose)}
+.card{
+  background:#fff;
+  border-radius:8px 32px 8px 32px;
+  padding:36px 30px;
+  border:1px solid #eadbd7;
+  box-shadow:var(--shadow-soft);
+  transition:var(--transition);
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:4px;
+  background:linear-gradient(90deg, var(--rose), var(--gold));
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .4s ease;
+}
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:var(--shadow-lift);
+  border-color:var(--rose-l);
+}
+.card:hover::before{transform:scaleX(1)}
+.card h3{
+  font-size:1.6rem;
+  margin-bottom:12px;
+  color:var(--rose);
+}
+.card ul{
+  list-style:none;
+  padding:0;
+  margin-top:18px;
+  font-size:.95rem;
+  color:var(--muted);
+}
+.card li{
+  padding-left:22px;
+  position:relative;
+  margin-top:8px;
+}
+.card li:before{
+  content:"";
+  position:absolute;
+  left:0;top:.7em;
+  width:10px;height:10px;
+  border-radius:50%;
+  background:var(--rose);
+  box-shadow:0 0 0 3px rgba(138,38,64,.15);
+}
 
-/* proceso */
-.proceso{background:var(--sage)}
-.steps{list-style:none;padding:0;margin-top:34px;display:grid;gap:26px;counter-reset:s}
-@media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
-.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:16px}
-.steps li:before{content:counter(s);font-family:var(--serif);font-size:2.4rem;color:var(--rose);display:block;line-height:1}
-.steps h3{font-size:1.35rem;margin:8px 0}
+/* Proceso */
+.proceso{
+  background:linear-gradient(135deg, var(--sage) 0%, #e8ede4 100%);
+  position:relative;
+}
+.proceso::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:100px;
+  background:linear-gradient(to top, var(--bg), transparent);
+  pointer-events:none;
+}
+.steps{
+  list-style:none;
+  padding:0;
+  margin-top:40px;
+  display:grid;
+  gap:30px;
+  counter-reset:s;
+}
+@media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr);gap:40px}}
+.steps li{
+  counter-increment:s;
+  border-top:3px solid var(--ink);
+  padding-top:20px;
+  transition:var(--transition);
+}
+.steps li:hover{
+  border-top-color:var(--rose);
+  transform:translateY(-5px);
+}
+.steps li:before{
+  content:counter(s);
+  font-family:var(--serif);
+  font-size:3rem;
+  color:var(--rose);
+  display:block;
+  line-height:1;
+  margin-bottom:10px;
+  opacity:.3;
+  transition:opacity .3s ease;
+}
+.steps li:hover:before{opacity:1}
+.steps h3{font-size:1.4rem;margin:8px 0}
 
-/* jessy */
-.portrait{border-radius:200px 200px 24px 24px;overflow:hidden;max-width:380px;aspect-ratio:4/5;background:var(--blush)}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+/* Jessy */
+.portrait{
+  border-radius:200px 200px 24px 24px;
+  overflow:hidden;
+  max-width:400px;
+  aspect-ratio:4/5;
+  background:var(--blush);
+  box-shadow:var(--shadow-lift);
+  position:relative;
+  transition:var(--transition);
+}
+.portrait::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  box-shadow:inset 0 0 0 1px rgba(138,38,64,.1);
+  pointer-events:none;
+}
+.portrait:hover{transform:scale(1.02) rotate(-1deg)}
+.portrait img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 25%;
+  transition:transform .8s ease;
+}
+.portrait:hover img{transform:scale(1.08)}
 
-/* galería */
-.gal{columns:2;column-gap:12px;margin-top:30px}
+/* Galería */
+.gal{
+  columns:2;
+  column-gap:16px;
+  margin-top:40px;
+}
 @media(min-width:820px){.gal{columns:3}}
-.gal button{display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:none;cursor:zoom-in;border-radius:10px;overflow:hidden;break-inside:avoid}
-.gal img{width:100%;height:auto}
-dialog{border:0;background:transparent;padding:0;max-width:96vw;max-height:94vh;margin:auto}
-dialog::backdrop{background:rgba(30,15,30,.88)}
-dialog img{max-height:90vh;max-width:96vw;border-radius:8px}
-dialog button{position:fixed;top:14px;right:16px;background:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:1.4rem;cursor:pointer}
+.gal button{
+  display:block;
+  width:100%;
+  margin:0 0 16px;
+  padding:0;
+  border:0;
+  background:none;
+  cursor:zoom-in;
+  border-radius:12px;
+  overflow:hidden;
+  break-inside:avoid;
+  box-shadow:var(--shadow-soft);
+  transition:var(--transition);
+  position:relative;
+}
+.gal button::after{
+  content:'✨';
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  font-size:2rem;
+  transition:transform .3s ease;
+  opacity:0;
+}
+.gal button:hover{
+  transform:scale(1.03);
+  box-shadow:var(--shadow-lift);
+  z-index:2;
+}
+.gal button:hover::after{
+  transform:translate(-50%,-50%) scale(1);
+  opacity:1;
+}
+.gal img{
+  width:100%;
+  height:auto;
+  transition:transform .6s ease;
+}
+.gal button:hover img{transform:scale(1.1)}
 
-/* contacto */
-.contacto{background:var(--ink);color:#fff}
-.contacto h2{max-width:22ch}
-.contacto .btn.alt{color:#fff;border-color:#fff}
+/* Lightbox mejorado */
+dialog{
+  border:0;
+  background:transparent;
+  padding:0;
+  max-width:96vw;
+  max-height:94vh;
+  margin:auto;
+  overflow:visible;
+}
+dialog::backdrop{
+  background:rgba(30,15,30,.92);
+  backdrop-filter:blur(8px);
+}
+dialog img{
+  max-height:85vh;
+  max-width:92vw;
+  border-radius:12px;
+  box-shadow:0 25px 80px rgba(0,0,0,.4);
+}
+dialog .controls{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:12px;
+  align-items:center;
+  background:rgba(255,255,255,.1);
+  backdrop-filter:blur(10px);
+  padding:10px 20px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.2);
+}
+dialog .controls button{
+  background:rgba(255,255,255,.9);
+  border:0;
+  border-radius:999px;
+  width:44px;
+  height:44px;
+  font-size:1.2rem;
+  cursor:pointer;
+  transition:var(--transition);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+dialog .controls button:hover{
+  background:var(--rose);
+  color:#fff;
+  transform:scale(1.1);
+}
+dialog .counter{
+  color:#fff;
+  font-size:.9rem;
+  min-width:60px;
+  text-align:center;
+}
+
+/* Contacto */
+.contacto{
+  background:linear-gradient(135deg, #30242b 0%, #1a1218 100%);
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+.contacto::before{
+  content:'';
+  position:absolute;
+  top:-50%;right:-10%;
+  width:600px;height:600px;
+  background:radial-gradient(circle, rgba(138,38,64,.2) 0%, transparent 70%);
+  pointer-events:none;
+}
+.contacto h2{
+  max-width:20ch;
+  background:linear-gradient(135deg, #fff 0%, var(--rose-l) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.contacto .btn.alt{color:#fff;border-color:rgba(255,255,255,.4)}
 .contacto .btn.alt:hover{background:#fff;color:var(--ink)}
-.contacto .muted{color:#d9c7d8}
-footer{padding:26px 0;text-align:center;font-size:.9rem;color:var(--muted)}
+.contacto .muted{color:#b8a5b5}
+
+footer{
+  padding:40px 0;
+  text-align:center;
+  font-size:.9rem;
+  color:var(--muted);
+  background:var(--bg);
+}
+footer img{
+  width:145px;
+  height:auto;
+  margin:0 auto 16px;
+  opacity:.8;
+  transition:var(--transition);
+}
+footer img:hover{opacity:1;transform:scale(1.05)}
+
+/* Nota de permiso */
+.permission-note{
+  margin-top:24px;
+  padding:20px 24px;
+  border-left:4px solid var(--rose);
+  background:rgba(255,255,255,.7);
+  color:#65565d;
+  font-size:.9rem;
+  max-width:850px;
+  border-radius:0 12px 12px 0;
+  backdrop-filter:blur(5px);
+}
+.permission-note strong{color:var(--ink)}
+
+/* Toggle de animaciones */
+.motion-toggle{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  z-index:1000;
+  background:rgba(255,255,255,.9);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(138,38,64,.2);
+  border-radius:999px;
+  padding:10px 18px;
+  font:600 .8rem var(--sans);
+  color:var(--rose);
+  cursor:pointer;
+  box-shadow:0 4px 15px rgba(0,0,0,.1);
+  transition:var(--transition);
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.motion-toggle:hover{
+  background:var(--rose);
+  color:#fff;
+  transform:translateY(-2px);
+}
+body.no-motion .petal,
+body.no-motion .brand-hero,
+body.no-motion .hero-photo,
+body.no-motion .portrait{
+  animation:none!important;
+  transition:none!important;
+}
+body.no-motion .reveal{
+  opacity:1!important;
+  transform:none!important;
+}
+
+@media(prefers-reduced-motion:reduce){
+  .petal{animation:none!important;opacity:0!important}
+  .brand-hero{animation:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
-<header>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<button class="motion-toggle" id="motionToggle" aria-pressed="false">
+  <span>✨</span> Modo tranquilo
+</button>
+
+<header id="header">
   <div class="wrap">
-    <a class="logo" href="#inicio" aria-label="Jess! inicio">Jess!</a>
-    <nav aria-label="Principal">
-      <a href="#nombre">El nombre</a><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a href="#jessy">Jessy</a><a href="#historia">Una boda real</a>
+    <a class="logo" href="#inicio" aria-label="Jess! inicio">
+      <img src="assets/jess-logo-wine.svg" alt="Jess! Event Design & Celebrations">
+    </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">Menú</button>
+    <nav id="mainNav" aria-label="Principal">
+      <a href="#nombre">El nombre</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#jessy">Jessy</a>
+      <a href="#historia">Nuestro trabajo</a>
       <a class="nav-cta" href="#contacto">Escríbenos</a>
     </nav>
   </div>
 </header>
 
 <main id="inicio">
-<section class="hero"><div class="wrap">
-  <div class="big" aria-hidden="true"><span>Yes!</span><span>¡Sí!</span></div>
-  <h1>Diseñamos bodas y celebraciones que se sienten tuyas.</h1>
-  <p>Concepto visual, paleta, flores y ambientación, pensados desde tu historia y no desde una plantilla.</p>
-  <div class="cta-row">
-    <a class="btn wa" href="#contacto">Cuéntanos tu celebración</a>
-    <a class="btn alt" href="#historia">Mira una boda real</a>
+
+<section class="hero">
+  <div class="wrap hero-layout">
+    <div class="hero-copy reveal">
+      <img class="brand-hero" src="assets/jess-logo-wine.svg" alt="Jess! Event Design & Celebrations">
+      <h1>Diseñamos bodas y celebraciones que se sienten tuyas.</h1>
+      <p>Concepto visual, paleta, flores y ambientación, pensados desde tu historia y no desde una plantilla.</p>
+      <div class="cta-row">
+        <a class="btn wa" href="#contacto">Cuéntanos tu celebración</a>
+        <a class="btn alt" href="#historia">Conoce nuestro trabajo</a>
+      </div>
+    </div>
+    <figure class="hero-photo reveal">
+      <img src="fotos/Boda%20Lester%20y%20Dunia/514195995_23900527799556501_2872090205908643273_n.jpg" alt="Niñas llevando flores durante la ceremonia de boda de Lester y Dunia" fetchpriority="high">
+    </figure>
   </div>
-</div></section>
+</section>
 
-<section class="nombre" id="nombre"><div class="wrap two">
-  <div class="pair">Jess! = Yes!<br>Jess! = ¡Sí!<small>Se escribe igual de bonito en los dos idiomas.</small></div>
-  <div>
-    <h2>El nombre lo dice todo.</h2>
-    <p>Jess! viene de Jessy. Y también de la palabra que hace que una boda empiece: el “acepto”, el “yes”, el “sí”.</p>
-    <p>Partido en dos, su nombre suena igual en español y en inglés. Nos pareció la forma más honesta de presentarnos.</p>
+<section class="nombre" id="nombre">
+  <div class="wrap two">
+    <div class="pair reveal">Jess! = Yes!<br>Jess! = ¡Sí!<small>Se escribe igual de bonito en los dos idiomas.</small></div>
+    <div class="reveal">
+      <h2>El nombre lo dice todo.</h2>
+      <p>Jess! viene de Jessy. Y también de la palabra que hace que una boda empiece: el "acepto", el "yes", el "sí".</p>
+      <p>Partido en dos, su nombre suena igual en español y en inglés. Nos pareció la forma más honesta de presentarnos.</p>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section id="servicios"><div class="wrap">
-  <h2>Qué diseñamos contigo</h2>
-  <p>Cada proyecto empieza escuchando tus ideas. Estas son las tres formas en que podemos acompañarte.</p>
-  <div class="cards">
-    <article class="card"><h3>Bodas</h3><p>Una celebración que cuente su historia, desde la atmósfera hasta los detalles pequeños.</p>
-      <ul><li>Concepto y paleta</li><li>Flores y ambientación</li><li>Montaje en el lugar</li></ul></article>
-    <article class="card"><h3>Eventos especiales</h3><p>Cumpleaños, reuniones íntimas y fechas importantes pensadas alrededor de quienes las celebran.</p>
-      <ul><li>Propuesta visual</li><li>Mesas y decoración</li><li>Detalles a medida</li></ul></article>
-    <article class="card"><h3>Diseño y decoración</h3><p>Si ya tienes todo organizado y solo necesitas darle unidad a tu espacio, empezamos por ahí.</p>
-      <ul><li>Dirección visual</li><li>Composición del espacio</li><li>Coherencia en cada detalle</li></ul></article>
+<section id="servicios">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Qué diseñamos contigo</h2>
+      <p>Cada proyecto empieza escuchando tus ideas. Estas son las tres formas en que podemos acompañarte.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <h3>Bodas</h3>
+        <p>Una celebración que cuente su historia, desde la atmósfera hasta los detalles pequeños.</p>
+        <ul><li>Concepto y paleta</li><li>Flores y ambientación</li><li>Montaje en el lugar</li></ul>
+      </article>
+      <article class="card reveal" style="transition-delay:.1s">
+        <h3>Eventos especiales</h3>
+        <p>Cumpleaños, reuniones íntimas y fechas importantes pensadas alrededor de quienes las celebran.</p>
+        <ul><li>Propuesta visual</li><li>Mesas y decoración</li><li>Detalles a medida</li></ul>
+      </article>
+      <article class="card reveal" style="transition-delay:.2s">
+        <h3>Diseño y decoración</h3>
+        <p>Si ya tienes todo organizado y solo necesitas darle unidad a tu espacio, empezamos por ahí.</p>
+        <ul><li>Dirección visual</li><li>Composición del espacio</li><li>Coherencia en cada detalle</li></ul>
+      </article>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section class="proceso" id="proceso"><div class="wrap">
-  <h2>Así trabajamos</h2>
-  <ol class="steps">
-    <li><h3>Hablamos</h3><p>Nos cuentas qué celebras, la fecha, el lugar y cómo imaginas el día. Sin compromiso.</p></li>
-    <li><h3>Diseñamos</h3><p>Te presentamos una propuesta visual con paleta, ambiente y detalles, y la ajustamos juntos.</p></li>
-    <li><h3>Montamos</h3><p>Nos encargamos de que el día llegue tal como lo imaginaste.</p></li>
-  </ol>
-</div></section>
-
-<section id="jessy"><div class="wrap two">
-  <div class="portrait"><img src="fotos/jessy.jpg" alt="Jessy, fundadora de Jess!, sonriendo con lentes" width="900" height="1600" loading="lazy"></div>
-  <div>
-    <h2>Hola, soy Jessy.</h2>
-    <p>Desde el año pasado he organizado y ayudado en las celebraciones de mis amigos y personas cercanas. Con cada una me di cuenta de que lo que más disfruto es que la gente se sienta feliz en su día.</p>
-    <p>Un día me dijeron: “¿por qué no lo haces tu negocio?”. Así nació Jess!. Estoy empezando, y por eso cada proyecto lo cuido personalmente.</p>
+<section class="proceso" id="proceso">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Así trabajamos</h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><h3>Hablamos</h3><p>Nos cuentas qué celebras, la fecha, el lugar y cómo imaginas el día. Sin compromiso.</p></li>
+      <li class="reveal" style="transition-delay:.1s"><h3>Diseñamos</h3><p>Te presentamos una propuesta visual con paleta, ambiente y detalles, y la ajustamos juntos.</p></li>
+      <li class="reveal" style="transition-delay:.2s"><h3>Montamos</h3><p>Nos encargamos de que el día llegue tal como lo imaginaste.</p></li>
+    </ol>
   </div>
-</div></section>
+</section>
 
-<section id="historia" style="background:var(--blush)"><div class="wrap">
-  <h2>Una boda real</h2>
-  <p>Lester y Dunia, diciembre de 2025. Toca una foto para verla en grande.</p>
-  <div class="gal" id="gal"></div>
-</div></section>
-
-<section class="contacto" id="contacto"><div class="wrap">
-  <h2>Cuéntanos qué estás imaginando.</h2>
-  <p class="muted">Escríbenos con tu fecha, el lugar y una idea de cuántas personas serán. Te respondemos personalmente.</p>
-  <div class="cta-row">
-    <a class="btn wa" id="wa" href="#">Escribir por WhatsApp</a>
-    <a class="btn alt" id="ig" href="#">Instagram</a>
+<section id="jessy">
+  <div class="wrap two">
+    <div class="portrait reveal">
+      <img src="fotos/jessy.jpg" alt="Jessy, fundadora de Jess!, sonriendo con lentes" width="900" height="1600" loading="lazy">
+    </div>
+    <div class="reveal">
+      <h2>Hola, soy Jessy.</h2>
+      <p>Me gusta imaginar cómo se va a sentir un espacio cuando lleguen las personas que lo van a disfrutar. La decoración no es solamente elegir flores o combinar colores: es crear una atmósfera que acompañe lo que se está celebrando.</p>
+      <p>He tenido la oportunidad de llevar esa idea a celebraciones reales, cuidando personalmente la propuesta y cada detalle. Jess! nace para darle un lugar propio a esa pasión y compartirla con quienes están preparando un momento especial.</p>
+    </div>
   </div>
-</div></section>
+</section>
+
+<section id="historia" style="background:var(--blush)">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow" style="font:600 .78rem/1.2 var(--sans);letter-spacing:.16em;color:var(--rose);margin-bottom:14px">PORTAFOLIO · BODAS</p>
+      <h2>Una celebración hecha con intención.</h2>
+      <p>Lester y Dunia confiaron en Jessy para dar forma visual a un día importante. Desde la decoración hasta la ambientación, cada detalle contribuyó a crear el escenario de su celebración.</p>
+      <p style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(138,38,64,.24);font-size:.98rem"><strong style="color:var(--rose)">Diseño y decoración:</strong> Jessy · Jess!</p>
+    </div>
+    <div class="permission-note reveal">
+      <strong>Fotografías compartidas con autorización de Lester para esta presentación.</strong> Las imágenes documentan una celebración cuya decoración estuvo a cargo de Jessy. Su publicación en otros medios o usos comerciales adicionales deberá respetar el alcance de la autorización recibida.
+    </div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Cuéntanos qué estás imaginando.</h2>
+      <p class="muted" style="margin-bottom:32px">Escríbenos con tu fecha, el lugar y una idea de cuántas personas serán. Te respondemos personalmente.</p>
+      <div class="cta-row">
+        <a class="btn wa" id="wa" href="#">Escribir por WhatsApp</a>
+        <a class="btn alt" id="ig" href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="btn alt" id="fb" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<footer>Jess! · Diseño de bodas y celebraciones</footer>
+<footer>
+  <img src="assets/jess-logo-wine.svg" alt="Jess! Event Design & Celebrations">
+  <p>Diseño de bodas y celebraciones</p>
+</footer>
 
-<dialog id="dlg" aria-label="Foto ampliada"><button id="x" aria-label="Cerrar">×</button><img id="big" alt=""></dialog>
+<dialog id="dlg" aria-label="Foto ampliada">
+  <img id="big" alt="">
+  <div class="controls">
+    <button id="prev" aria-label="Anterior">←</button>
+    <span class="counter" id="counter">1 / 20</span>
+    <button id="next" aria-label="Siguiente">→</button>
+    <button id="x" aria-label="Cerrar" style="font-size:1.4rem">×</button>
+  </div>
+</dialog>
 
 <script>
-// ===== COMPLETAR ANTES DE PUBLICAR =====
-const WHATSAPP = "504XXXXXXXX"; // número con código de país, sin + ni espacios
-const INSTAGRAM = "https://instagram.com/TU_USUARIO";
-// =======================================
-const msg = encodeURIComponent("Hola Jessy, vi la página de Jess! y quiero contarte sobre mi celebración. Fecha: ___ Lugar: ___");
-document.querySelectorAll(".wa:not([href^='#'])").forEach(a=>a.href="https://wa.me/"+WHATSAPP+"?text="+msg);
-document.getElementById("wa").href="https://wa.me/"+WHATSAPP+"?text="+msg;
-document.getElementById("ig").href=INSTAGRAM;
+// ===== CONFIGURACIÓN =====
+const WHATSAPP = "50432379675";
+const INSTAGRAM = "https://www.instagram.com/jessy.alvardo/";
+const FACEBOOK = "https://www.facebook.com/jessy.alvarado.522";
+// =========================
 
-const base="fotos/Boda%20Lester%20y%20Dunia/";
-const files=["514195995_23900527799556501_2872090205908643273","514217564_23900529916222956_8768672932554913909","514323311_23900530059556275_1019447841578558836","514330430_23900528132889801_2524105183984270196","514435941_23900528139556467_6849366704773375243","514461021_23900530152889599_2847311748226247126","514721228_23900528026223145_3952233902097015390","514944452_23900528036223144_2144951539191552833","514952549_23900528102889804_6030466693249891954","515054105_23900527926223155_6491348223754534140","515092884_23900528039556477_336150442970145108","515107578_23900529876222960_699177840610133600","515338173_23900527812889833_6946153877151225146","515347735_23900530236222924_3628445706825704294","515436504_23900527722889842_8981537372691236274","515438622_23900527779556503_4753077003006200369","515493465_23900528056223142_6811231063840737463","515493837_23900528079556473_7192099918001810456","515502235_23900528072889807_1677429045088409563","515538011_23900530072889607_5094474685799275869"];
-const gal=document.getElementById("gal"),dlg=document.getElementById("dlg"),big=document.getElementById("big");
-files.forEach((f,i)=>{
-  const src=base+f+"_n.jpg",alt="Detalle de la boda de Lester y Dunia, foto "+(i+1)+" de "+files.length;
-  const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Ampliar: "+alt);
-  b.innerHTML='<img loading="lazy" decoding="async" alt="" src="'+src+'">';
-  b.onclick=()=>{big.src=src;big.alt=alt;dlg.showModal()};
+const msg = encodeURIComponent("Hola Jessy, vi la página de Jess! y quiero contarte sobre mi celebración. Fecha: ___ Lugar: ___");
+
+// Header scroll effect
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Menú móvil
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+menuToggle.addEventListener("click", () => {
+  const open = mainNav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(open));
+});
+mainNav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+  mainNav.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded", "false");
+}));
+
+// Enlaces
+document.querySelectorAll(".wa:not([href^='#'])").forEach(a => a.href = "https://wa.me/" + WHATSAPP + "?text=" + msg);
+document.getElementById("wa").href = "https://wa.me/" + WHATSAPP + "?text=" + msg;
+document.getElementById("ig").href = INSTAGRAM;
+document.getElementById("fb").href = FACEBOOK;
+
+// Cursor personalizado
+const cursorDot = document.getElementById('cursorDot');
+const cursorRing = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursorDot.style.left = mouseX + 'px';
+  cursorDot.style.top = mouseY + 'px';
+});
+
+function animateCursor() {
+  ringX += (mouseX - ringX) * 0.15;
+  ringY += (mouseY - ringY) * 0.15;
+  cursorRing.style.left = ringX + 'px';
+  cursorRing.style.top = ringY + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// Hover en elementos interactivos
+document.querySelectorAll('a, button, .card, .gal button').forEach(el => {
+  el.addEventListener('mouseenter', () => cursorRing.classList.add('hovering'));
+  el.addEventListener('mouseleave', () => cursorRing.classList.remove('hovering'));
+});
+
+// Pétalos flotantes
+const petalsContainer = document.getElementById('petals');
+function createPetal() {
+  const petal = document.createElement('div');
+  petal.className = 'petal' + (Math.random() > 0.7 ? ' sage' : '');
+  const size = Math.random() * 12 + 8;
+  petal.style.width = size + 'px';
+  petal.style.height = size + 'px';
+  petal.style.left = Math.random() * 100 + 'vw';
+  petal.style.animationDuration = Math.random() * 10 + 8 + 's';
+  petal.style.animationDelay = Math.random() * 5 + 's';
+  petalsContainer.appendChild(petal);
+  
+  setTimeout(() => petal.remove(), 20000);
+}
+
+// Crear pétalos iniciales y luego de forma continua
+for(let i = 0; i < 8; i++) createPetal();
+setInterval(createPetal, 3000);
+
+// Toggle modo tranquilo
+const motionToggle = document.getElementById('motionToggle');
+let motionEnabled = true;
+motionToggle.addEventListener('click', () => {
+  motionEnabled = !motionEnabled;
+  document.body.classList.toggle('no-motion', !motionEnabled);
+  motionToggle.setAttribute('aria-pressed', String(!motionEnabled));
+  motionToggle.innerHTML = motionEnabled ? '<span>✨</span> Modo tranquilo' : '<span>🌸</span> Modo mágico';
+  if(!motionEnabled) {
+    petalsContainer.innerHTML = '';
+  }
+});
+
+// Intersection Observer para revelados
+const observerOptions = {
+  threshold: 0.1,
+  rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Galería con lightbox mejorado
+const base = "fotos/Boda%20Lester%20y%20Dunia/";
+const files = ["514195995_23900527799556501_2872090205908643273","514217564_23900529916222956_8768672932554913909","514323311_23900530059556275_1019447841578558836","514330430_23900528132889801_2524105183984270196","514435941_23900528139556467_6849366704773375243","514461021_23900530152889599_2847311748226247126","514721228_23900528026223145_3952233902097015390","514944452_23900528036223144_2144951539191552833","514952549_23900528102889804_6030466693249891954","515054105_23900527926223155_6491348223754534140","515092884_23900528039556477_336150442970145108","515107578_23900529876222960_699177840610133600","515338173_23900527812889833_6946153877151225146","515347735_23900530236222924_3628445706825704294","515436504_23900527722889842_8981537372691236274","515438622_23900527779556503_4753077003006200369","515493465_23900528056223142_6811231063840737463","515493837_23900528079556473_7192099918001810456","515502235_23900528072889807_1677429045088409563","515538011_23900530072889607_5094474685799275869"];
+
+const gal = document.getElementById("gal");
+const dlg = document.getElementById("dlg");
+const big = document.getElementById("big");
+const counter = document.getElementById("counter");
+let currentIndex = 0;
+
+function updateLightbox() {
+  const src = base + files[currentIndex] + "_n.jpg";
+  const alt = "Detalle de la boda de Lester y Dunia, foto " + (currentIndex + 1) + " de " + files.length;
+  big.src = src;
+  big.alt = alt;
+  counter.textContent = (currentIndex + 1) + " / " + files.length;
+}
+
+files.forEach((f, i) => {
+  const src = base + f + "_n.jpg";
+  const alt = "Detalle de la boda de Lester y Dunia, foto " + (i + 1) + " de " + files.length;
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-label", "Ampliar: " + alt);
+  b.innerHTML = '<img loading="lazy" decoding="async" alt="" src="' + src + '">';
+  b.onclick = () => {
+    currentIndex = i;
+    updateLightbox();
+    dlg.showModal();
+  };
   gal.appendChild(b);
 });
-document.getElementById("x").onclick=()=>dlg.close();
-dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+
+document.getElementById("x").onclick = () => dlg.close();
+document.getElementById("prev").onclick = (e) => {
+  e.stopPropagation();
+  currentIndex = (currentIndex - 1 + files.length) % files.length;
+  updateLightbox();
+};
+document.getElementById("next").onclick = (e) => {
+  e.stopPropagation();
+  currentIndex = (currentIndex + 1) % files.length;
+  updateLightbox();
+};
+
+dlg.addEventListener("click", e => {
+  if (e.target === dlg) dlg.close();
+});
+
+// Navegación con teclado en lightbox
+document.addEventListener('keydown', (e) => {
+  if (!dlg.open) return;
+  if (e.key === 'ArrowLeft') {
+    currentIndex = (currentIndex - 1 + files.length) % files.length;
+    updateLightbox();
+  }
+  if (e.key === 'ArrowRight') {
+    currentIndex = (currentIndex + 1) % files.length;
+    updateLightbox();
+  }
+  if (e.key === 'Escape') dlg.close();
+});
 </script>
 </body>
 </html>
